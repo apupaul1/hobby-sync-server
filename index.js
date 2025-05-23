@@ -39,6 +39,13 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/hobbies/creator/:name" , async (req,res) =>{
+      const name = req.params.name;
+      const query = {name : name};
+      const result = await hobbyCollection.find(query).toArray();
+      res.send(result);
+    })
+
     app.post("/hobbies", async (req, res) => {
       const newHobby = req.body;
       console.log(newHobby);
