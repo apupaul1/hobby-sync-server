@@ -57,7 +57,31 @@ async function run() {
       const id = req.params.id;
       const query = {_id : new ObjectId(id)}
       const result = await hobbyCollection.deleteOne(query); 
+      res.send(result);  
+    })
+
+    app.put('/hobbies/:id',async(req,res )=>{
+      const id = req.params.id;
+      const filter = {_id : new ObjectId(id) }
+      const hobby = req.body
+
+      const updatedDoc = {
+        $set: {
+          groupName : hobby.groupName ,
+          catagory : hobby.catagory ,
+          location : hobby.location ,
+          members : hobby.members ,
+          date : hobby.date ,
+          url : hobby.url ,
+          description : hobby.description
+        }
+      }
+
+      const options = { upsert : true};
+
+      const result = await hobbyCollection.updateOne(filter,updatedDoc,options);
       res.send(result);
+
     })
 
     // Send a ping to confirm a successful connection
